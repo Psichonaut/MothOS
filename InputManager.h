@@ -1,12 +1,16 @@
-#include <Keypad.h>
-#ifndef InputManager_h
-#define InputManager_h
+#pragma once
+
+#ifndef INPUTMANAGER_H
+#define INPUTMANAGER_H
+
+#include <Arduino.h>
+
 class InputManager {
 public:
   char note;
   char trackCommand;
   int trackCommandArgument;
-  char ledCommand;
+  char overlayCommand;
   InputManager();
   void UpdateInput(char rawInput);
   void ProcessFunctionClick(int input);
@@ -17,4 +21,5 @@ private:
   bool fnc[4];
   void ClearFunctions();
 };
+
 #endif
