@@ -36,10 +36,10 @@
 ScreenManager::ScreenManager() {
 }
 
-void ScreenManager::Update(Tracker &tracker, U8G2_SSD1306_128X64_NONAME_1_HW_I2C &screen, char ledCommandOLED, int volumeBars[4], String noteChars[12]) {
-  bool isShowingInstructions = UpdateInstructionsScreen(tracker, screen, ledCommandOLED, volumeBars, noteChars);
+void ScreenManager::Update(Tracker &tracker, U8G2_SSD1306_128X64_NONAME_1_HW_I2C &screen, char overlayCommand, int volumeBars[4], String noteChars[12]) {
+  bool isShowingInstructions = UpdateInstructionsScreen(tracker, screen, overlayCommand, volumeBars, noteChars);
   if (!isShowingInstructions) {
-    UpdateMainScreen(tracker, screen, ledCommandOLED, volumeBars, noteChars);
+    UpdateMainScreen(tracker, screen, overlayCommand, volumeBars, noteChars);
     if (tracker.hintTime > 0) {
       screen.setColorIndex(0);
       screen.drawBox(0, 0, 126, 22);
@@ -51,14 +51,14 @@ void ScreenManager::Update(Tracker &tracker, U8G2_SSD1306_128X64_NONAME_1_HW_I2C
   }
 }
 
-bool ScreenManager::UpdateInstructionsScreen(Tracker &tracker, U8G2_SSD1306_128X64_NONAME_1_HW_I2C &screen, char ledCommandOLED, int volumeBars[4], String noteChars[12]) {
+bool ScreenManager::UpdateInstructionsScreen(Tracker &tracker, U8G2_SSD1306_128X64_NONAME_1_HW_I2C &screen, char overlayCommand, int volumeBars[4], String noteChars[12]) {
   screen.setFont(u8g2_font_6x13_tf);
   int xs = 32;
   int marginleft = 3;
   int margintop = 13;
   int ys = 16;
 
-  if (ledCommandOLED == 'D') {
+  if (overlayCommand == 'D') {
     for (int x = 0; x < 4; x++) {
       for (int y = 0; y < 4; y++) {
         screen.drawRFrame(x * 32, y * 16, 31, 16, 2);
@@ -80,7 +80,7 @@ bool ScreenManager::UpdateInstructionsScreen(Tracker &tracker, U8G2_SSD1306_128X
     screen.drawStr(xs * 1 + marginleft, ys * 3 + margintop, "RSTL");
     screen.drawStr(xs * 2 + marginleft, ys * 3 + margintop, "MVOL");
     screen.drawStr(xs * 3 + marginleft, ys * 3 + margintop, "PTSN");
-  } else if (ledCommandOLED == 'C') {
+  } else if (overlayCommand == 'C') {
     for (int x = 0; x < 4; x++) {
       for (int y = 0; y < 4; y++) {
         screen.drawRFrame(x * 32, y * 16, 31, 16, 2);
@@ -102,7 +102,7 @@ bool ScreenManager::UpdateInstructionsScreen(Tracker &tracker, U8G2_SSD1306_128X
     screen.drawStr(xs * 1 + marginleft, ys * 3 + margintop, "CLP2");
     screen.drawStr(xs * 2 + marginleft, ys * 3 + margintop, "CLP3");
     screen.drawStr(xs * 3 + marginleft, ys * 3 + margintop, "CLP4");
-  } else if (ledCommandOLED == 'B') {
+  } else if (overlayCommand == 'B') {
     for (int x = 0; x < 4; x++) {
       for (int y = 0; y < 4; y++) {
         screen.drawRFrame(x * 32, y * 16, 31, 16, 2);
@@ -124,7 +124,7 @@ bool ScreenManager::UpdateInstructionsScreen(Tracker &tracker, U8G2_SSD1306_128X
     screen.drawStr(xs * 1 + marginleft, ys * 3 + margintop, "LOWP");
     screen.drawStr(xs * 2 + marginleft, ys * 3 + margintop, "RTRG");
     screen.drawStr(xs * 3 + marginleft, ys * 3 + margintop, "WOBB");
-  } else if (ledCommandOLED == 'A') {
+  } else if (overlayCommand == 'A') {
     for (int x = 0; x < 4; x++) {
       for (int y = 0; y < 4; y++) {
         screen.drawRFrame(x * 32, y * 16, 31, 16, 2);
@@ -152,7 +152,7 @@ bool ScreenManager::UpdateInstructionsScreen(Tracker &tracker, U8G2_SSD1306_128X
   return true;
 }
 
-void ScreenManager::UpdateMainScreen(Tracker &tracker, U8G2_SSD1306_128X64_NONAME_1_HW_I2C &screen, char ledCommandOLED, int volumeBars[4], String noteChars[12]) {
+void ScreenManager::UpdateMainScreen(Tracker &tracker, U8G2_SSD1306_128X64_NONAME_1_HW_I2C &screen, char overlayCommand, int volumeBars[4], String noteChars[12]) {
   char buffa[4];
   if (tracker.lastNoteTrackIndex == lastNoteBeat) {
     if (noteBeatTime > 0) {

@@ -2,6 +2,9 @@
 * ESP32 S3 with 512kb RAM and 4MB Flash Required if building DIY MothSynths
 * When compiling sketch, select PARTITION SCHEME / HUGE APP from Arduino IDE tools menu, otherwise the app wont fit on your esp32
 
+If you utilisez la configuration Vega II (ESP32-S3 + OLED I2C + MUX 4067), suivez le guide `USAGE_VEGAII.md` pour le
+branchement, la compilation et les contrôles.
+
 # MothSynth
 MothSynth is an opensource, ultracheap music making platform based on a few components DIY enthusiasts might find in their drawers. Available in pre-assembled, PCB schematic and DIY module forms. Scroll down for GitHub and Schematics.
 
@@ -19,7 +22,6 @@ If you're building your own MothSynth, You'll need the following commontly avail
 - ESP32S3 Dev Board
 - Max98357 Breakout Board
 - Arduino Compatible Keypad
-- 4 LEDs + Required Resistors
 
 ![](https://www.mothsynth.com/images/easy.jpg)
 

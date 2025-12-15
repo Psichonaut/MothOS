@@ -7,7 +7,7 @@ InputManager::InputManager() {
 void InputManager::UpdateInput(char rawInput) {
   note = ' ';
   trackCommand = ' ';
-  ledCommand = ' ';
+  overlayCommand = ' ';
 
   if (rawInput) {
     switch (rawInput) {
@@ -132,7 +132,7 @@ void InputManager::ProcessClick(int input) {
           break;
       }
       //don't continue, execute command
-      ledCommand = 'T';
+      overlayCommand = 'T';
       ClearFunctions();
       return;
     }
@@ -171,7 +171,7 @@ void InputManager::ProcessFunctionClick(int input) {
           break;
       }
       //don't continue, execute command
-      ledCommand = 'T';
+      overlayCommand = 'T';
       ClearFunctions();
       return;
     }
@@ -182,23 +182,23 @@ void InputManager::ProcessFunctionClick(int input) {
     fnc[input] = true;
     switch (input) {
       case 0:
-        ledCommand = 'A';
+        overlayCommand = 'A';
         break;
       case 1:
-        ledCommand = 'B';
+        overlayCommand = 'B';
         break;
       case 2:
-        ledCommand = 'C';
+        overlayCommand = 'C';
         break;
       case 3:
-        ledCommand = 'D';
+        overlayCommand = 'D';
         break;
     }
   }
 }
 
 void InputManager::EndFrame() {
-  ledCommand = ' ';
+  overlayCommand = ' ';
   trackCommand = ' ';
   trackCommandArgument = 0;
 }
